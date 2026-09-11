@@ -1,0 +1,78 @@
+{
+  "run_mode": {
+    "er_active_domain": "ops"
+  },
+  "domain_settings": {
+    "ops": {
+      "er_port": 30007,
+      "neo4j_uri": "bolt://localhost:7689",
+      "es_index": "ops_chunks_knowledge",
+      "es_task": "ops_pipeline_tasks",
+      "es_history": "ops_chat_history"
+    }
+  },
+  "llm": {
+    "er_type": "openai_api",
+    "local": {
+      "model_path": "",
+      "device": "cuda"
+    },
+    "ollama": {
+      "base_url": "http://127.0.0.1:11434",
+      "model_name": "qwen2.5:14b",
+      "generate_url": "http://127.0.0.1:11434/api/generate",
+      "temperature": 0.2,
+      "num_predict": 8000,
+      "timeout": 300
+    },
+    "openai_api": {
+      "base_url": "http://127.0.0.1:8001/v1/",
+      "model_name": "deepseek-v4-flash",
+      "api_key": "",
+      "temperature": 0.2,
+      "max_tokens": ""
+    },
+    "vllm": {
+      "base_url": "http://127.0.0.1:8006/v1",
+      "model_name": "Qwen2.5-14B-Instruct",
+      "api_key": "",
+      "temperature": 0.2,
+      "max_tokens": "",
+      "timeout": 300,
+      "gpu_memory_utilization": 0.5,
+      "max_workers": 5
+    }
+  },
+  "embedding": {
+    "type": "openai_api",
+    "local": {
+      "model_path": "",
+      "device": "cuda",
+      "batch_size": 32
+    },
+    "ollama": {
+      "base_url": "http://localhost:11434",
+      "model_name": "bge-m3:latest"
+    },
+    "openai_api": {
+      "base_url": "http://10.67.74.45:8001/v1/",
+      "model_name": "bge-m3:latest",
+      "api_key": ""
+    }
+  },
+  "neo4j": {
+    "user": "neo4j",
+    "password": ""
+  },
+  "elasticsearch": {
+    "hosts": [
+      "http://127.0.0.1:9201"
+    ],
+    "user": "elastic",
+    "password": ""
+  },
+  "retrieval": {
+    "enabled": true,
+    "default_method": "hybrid"
+  }
+}

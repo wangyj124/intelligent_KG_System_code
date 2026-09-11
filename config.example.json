@@ -1,0 +1,6 @@
+{
+  "system_mode": {
+    "active_er_domain": "maint",
+    "description": "修改active_er_domain为'ops'启动维保实体识别，修改为'maint'启动检修实体识别"
+  }
+}

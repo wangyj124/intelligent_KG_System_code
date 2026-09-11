@@ -1,0 +1,77 @@
+{
+  "run_mode": {
+    "qa_active_domain": "maint"
+  },
+  "domain_settings": {
+    "ops": {
+      "er_port": 30007,
+      "qa_port": 8003,
+      "neo4j_uri": "bolt://localhost:7689",
+      "es_index": "ops_chunks_knowledge",
+      "es_task": "ops_pipeline_tasks",
+      "es_history": "ops_chat_history"
+    },
+    "maint": {
+      "er_port": 30005,
+      "qa_port": 8002,
+      "neo4j_uri": "bolt://localhost:7688",
+      "es_index": "chunks_knowledge",
+      "es_task": "pipeline_tasks",
+      "es_history": "chat_history"
+    }
+  },
+  "llm": {
+    "qa_type": "openai_api",
+    "local": {
+      "model_path": "",
+      "device": "cuda"
+    },
+    "ollama": {
+      "base_url": "http://127.0.0.1:11434",
+      "model_name": "qwen2.5:14b",
+      "generate_url": "http://127.0.0.1:11434/api/generate",
+      "temperature": 0.2,
+      "num_predict": 8000,
+      "timeout": 300
+    },
+    "openai_api": {
+      "base_url": "http://10.67.74.45:8001/v1/",
+      "model_name": "qwen3-30B-A3B-Instruct",
+      "api_key": "",
+      "temperature": 0.2,
+      "max_tokens": ""
+    }
+  },
+  "embedding": {
+    "type": "openai_api",
+    "local": {
+      "model_path": "/home/yanhan/models/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "device": "cuda",
+      "batch_size": 32
+    },
+    "ollama": {
+      "base_url": "http://localhost:11434",
+      "model_name": "bge-m3:latest"
+    },
+    "openai_api": {
+      "base_url": "http://10.67.74.45:8001/v1/",
+      "model_name": "bge-m3:latest",
+      "api_key": ""
+    }
+  },
+  "neo4j": {
+    "user": "neo4j",
+    "password": ""
+  },
+  "elasticsearch": {
+    "hosts": [
+      "http://127.0.0.1:9201"
+    ],
+    "user": "elastic",
+    "password": ""
+  },
+  "retrieval": {
+    "enabled": true,
+    "default_method": "hybrid"
+  }
+}

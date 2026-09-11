@@ -1,0 +1,76 @@
+{
+  "servers": {
+    "er_server": {
+      "host": "0.0.0.0",
+      "port": 30005
+    }
+  },
+  "llm": {
+    "er_type": "remote_api",
+    "remote_api": {
+      "base_url": "http://127.0.0.1:8001/v1/",
+      "model_name": "deepseek-v4-flash",
+      "api_key": "",
+      "temperature": 0.2,
+      "max_tokens": ""
+    },
+    "local": {
+      "model_path": "",
+      "device": "cuda"
+    },
+    "ollama": {
+      "base_url": "http://127.0.0.1:11434",
+      "model_name": "qwen2.5:14b",
+      "generate_url": "http://127.0.0.1:11434/api/generate",
+      "temperature": 0.2,
+      "num_predict": 8000,
+      "timeout": 300
+    },
+    "vllm": {
+      "base_url": "http://127.0.0.1:8005/v1",
+      "model_name": "qwen2.5-14b",
+      "api_key": "",
+      "temperature": 0.2,
+      "max_tokens": "",
+      "timeout": 300,
+      "gpu_memory_utilization": 0.4,
+      "max_workers": 5
+    }
+  },
+  "embedding": {
+    "type": "remote_api",
+    "remote_api": {
+      "base_url": "http://10.67.74.45:8001/v1/",
+      "api_key": "",
+      "model_name": "bge-m3:latest",
+      "timeout": 60,
+      "batch_size": 64
+    },
+    "local": {
+      "model_path": "",
+      "device": "cuda",
+      "batch_size": 32
+    },
+    "ollama": {
+      "base_url": "http://localhost:11434",
+      "model_name": "bge-m3:latest"
+    }
+  },
+  "neo4j": {
+    "uri": "bolt://localhost:7688",
+    "user": "neo4j",
+    "password": ""
+  },
+  "elasticsearch": {
+    "hosts": [
+      "http://127.0.0.1:9201"
+    ],
+    "user": "elastic",
+    "password": "",
+    "index_name": "chunks_knowledge"
+  },
+  "retrieval": {
+    "enabled": true,
+    "default_method": "hybrid"
+  }
+}
