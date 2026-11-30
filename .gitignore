@@ -16,3 +16,15 @@ venv/
 /ops/ops_config.json
 /qa/qa_config.json
 /maint/maint_config.json
+
+# Conference credentials and generated artifacts
+.oreniva_api_key
+/intelligent_KG_System_code_conference/results/
+/export_for_eval/*.json
+/export_for_eval/*.jsonl
+/export_for_eval/*.xlsx
+/export_for_eval/eval50_v21_run/
+/export_for_eval/eval50_v22_ablation/
+/export_for_eval/eval50_v30_run/*
+!/export_for_eval/eval50_v30_run/*.py
+!/export_for_eval/eval50_v30_run/judge_prompt_v22.md

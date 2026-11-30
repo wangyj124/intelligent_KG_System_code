@@ -1,0 +1,4 @@
+# Keep exact bytes for source files used in experiment SHA-256 checks.
+intelligent_KG_System_code_conference/conference_experiments/** -text
+export_for_eval/eval50_v30_run/*.py -text
+export_for_eval/eval50_v30_run/judge_prompt_v22.md -text

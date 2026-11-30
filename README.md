@@ -16,3 +16,7 @@
 入口文件为 `start_er.py` 与 `start_qa.py`。运行前需配置所用模型、数据库和 Python 依赖；本次上传不代表服务已部署或通过端到端运行验证。
 
 External 批量处理工具参见 `external/README_external_batch.md`。
+
+## 会议实验
+
+当前 v3.0 检索、生成和盲审源码见 [实验目录](export_for_eval/README.md)。四种问答模式和通用实验工具见 [conference_experiments](intelligent_KG_System_code_conference/conference_experiments/README.md)。
